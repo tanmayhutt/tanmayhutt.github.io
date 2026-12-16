@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>My laptop&#x27;s screen was dying, so I made it a server | Tanmay Tiwari</title>
+  <meta name="description" content="How an old IdeaPad became a headless Arch Linux node that serves a website, stores files, and never opens a port on my router.">
+  <meta name="theme-color" content="#0c0c0b">
+  <meta name="color-scheme" content="dark">
+  <link rel="canonical" href="https://tanmaytiwari.me/writing/2026-12-16-laptop-with-a-dying-screen/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="My laptop&#x27;s screen was dying, so I made it a server | Tanmay Tiwari">
+  <meta property="og:description" content="How an old IdeaPad became a headless Arch Linux node that serves a website, stores files, and never opens a port on my router.">
+  <meta property="og:url" content="https://tanmaytiwari.me/writing/2026-12-16-laptop-with-a-dying-screen/">
+  <meta property="og:image" content="https://tanmaytiwari.me/assets/tanmay.jpg">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:site" content="@tanmayhutt">
+  <link rel="alternate" type="application/rss+xml" title="Tanmay Tiwari, writing" href="/feed.xml">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+<body class="page-post">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="bar">
+    <a class="brand" href="/" aria-label="Tanmay Tiwari, home"><img src="/favicon.svg" alt="" width="24" height="24"><span>Tanmay Tiwari</span></a>
+    <nav aria-label="Primary">
+      <a href="/#work">Projects</a>
+      <a href="/writing/" aria-current="page">Writing</a>
+      <a href="https://github.com/tanmayhutt" target="_blank" rel="noopener">GitHub</a>
+      <a href="/resume/" target="_blank" rel="noopener">Résumé</a>
+    </nav>
+  </header>
+
+  <main id="main" class="post">
+    <header class="post-head">
+      <a class="back" href="/writing/">All writing</a>
+      <span class="post-icon big"><img src="/assets/px/server.svg" alt="" width="72" height="72"></span>
+      <h1>My laptop&#x27;s screen was dying, so I made it a server</h1>
+      <p class="meta"><time datetime="2026-12-16">16 Dec 2026</time>, 4 min read</p>
+    </header>
+    <nav class="toc" aria-label="On this page"><p class="label">On this page</p><ol><li><a href="#two-front-doors">Two front doors</a></li><li><a href="#what-runs-where">What runs where</a></li><li><a href="#deploying-without-a-stored-key">Deploying without a stored key</a></li><li><a href="#the-desktop-that-sleeps">The desktop that sleeps</a></li><li><a href="#keeping-the-lid-closed">Keeping the lid closed</a></li><li><a href="#what-i-would-tell-someone-starting">What I would tell someone starting</a></li></ol></nav>
+    <article class="prose">
+<p>My Lenovo IdeaPad 3 still worked fine. The display did not. It flickered, then it stopped being something I could trust for a full day of work.</p>
+<p>Retiring it felt like a waste. It has an Intel Core i3-10110U, 8 GiB of RAM, and a 233 GiB SSD, which is plenty for a small server. So I closed the lid, installed Arch Linux, and gave it a new job.</p>
+<p>Today it does four things:</p>
+<ul><li>Serves a public documentation website about itself</li><li>Stores files I can open from my Mac, my phone, or Windows</li><li>Lets me log in from anywhere over SSH</li><li>Gives me a backup shell in the browser when I am away from my own devices</li></ul>
+<p>None of it needs a single port forwarded on my home router. That was the rule I cared about most.</p>
+<h2 id="two-front-doors">Two front doors</h2>
+<p>The first idea that made everything click was splitting the traffic into separate paths, each with one job.</p>
+<div class="table-wrap"><table><thead><tr><th>Path</th><th>Who uses it</th><th>How it gets in</th></tr></thead><tbody><tr><td>Public website</td><td>Anyone</td><td>Cloudflare edge, then an outbound tunnel to the laptop</td></tr><tr><td>Admin and storage</td><td>Only my own devices</td><td>Tailscale, then SSH or Samba</td></tr><tr><td>Deployments</td><td>GitHub Actions</td><td>Joins Tailscale for one job, then SSH</td></tr><tr><td>Emergency shell</td><td>Me, from any browser</td><td>Cloudflare Access, then the same tunnel</td></tr></tbody></table></div>
+<p>The laptop never waits for incoming connections from the internet. The <code>cloudflared</code> container opens a connection outward to Cloudflare, and visitors reach the website through that. My own devices talk to it over Tailscale, which is a private WireGuard network between machines I own.</p>
+<p>If you scanned my home IP, you would find nothing listening.</p>
+<h2 id="what-runs-where">What runs where</h2>
+<p>I kept the line between Docker and the host very clear. Docker Compose runs exactly two containers:</p>
+<ul><li><code>arch-server-docs</code>, an Nginx container serving the compiled React site</li><li><code>cloudflared</code>, the tunnel connector</li></ul>
+<p>Everything else is a normal systemd service on the host: OpenSSH, Tailscale, Samba, and NetworkManager. Keeping them out of Docker means I can debug them with ordinary Linux tools, and a broken container can never take away my way back in.</p>
+<p>Both containers have <code>restart: unless-stopped</code> and <code>no-new-privileges</code>. The web container also has a memory limit and a CPU limit, because this is still a laptop with 8 GiB of RAM.</p>
+<h2 id="deploying-without-a-stored-key">Deploying without a stored key</h2>
+<p>I wanted to push to GitHub and have the site update on its own. The obvious way is to paste a Tailscale auth key into GitHub secrets. I did not like that, because a long-lived key sitting in a secret is a key that can leak.</p>
+<p>Instead, the workflow does this:</p>
+<ol><li>GitHub gives the job a short-lived identity token.</li><li>Tailscale checks that the token really comes from my repository and admits the runner as a temporary <code>tag:ci</code> machine.</li><li>The runner connects to the laptop over SSH, on that private network.</li><li>It updates the repository and asks Docker Compose to rebuild only what changed.</li></ol>
+<p>The <code>tag:ci</code> machine is only allowed to reach port 22 on the server. When the job ends, it disappears from the network. Runs also queue instead of cancelling each other, so two quick pushes never fight over a half-finished deploy.</p>
+<h2 id="the-desktop-that-sleeps">The desktop that sleeps</h2>
+<p>I still like using this machine as a normal Hyprland desktop sometimes. But a desktop session on a headless server wastes memory, around 500 MB in my case.</p>
+<p>So my <code>.zprofile</code> checks the display connectors. If no HDMI cable is plugged in, the desktop stays off. When I plug in a monitor, Hyprland starts. When I unplug it, the session ends and the memory comes back.</p>
+<p>It is a small trick, but it is my favourite part of the setup. The server is a server until I want it to be a laptop again.</p>
+<h2 id="keeping-the-lid-closed">Keeping the lid closed</h2>
+<p>A headless laptop has some odd problems. The first one was that closing the lid suspended the whole machine, which is exactly what you do not want from a server. I changed the lid-close behaviour so the broken display can stay shut forever.</p>
+<p>After an ordinary reboot, systemd starts the host services and Docker brings the two containers back. After a total power cut, it still needs power and a normal boot. I wrote that limit down instead of pretending it does not exist.</p>
+<h2 id="what-i-would-tell-someone-starting">What I would tell someone starting</h2>
+<ul><li><strong>Do not forward ports if you do not have to.</strong> A tunnel and a private network cover almost everything a home server needs.</li><li><strong>Keep your way in outside Docker.</strong> If SSH lives in a container, one bad compose file can lock you out.</li><li><strong>Never share your own keys or logins.</strong> Give each person their own identity so you can remove them later without changing yours.</li><li><strong>Write the limits down.</strong> My README says what is not in the repository and what I have not verified. Future me reads it more than anyone else.</li></ul>
+<p>The whole project, including the website it serves, is on <a href="https://github.com/tanmayhutt/arch-server" target="_blank" rel="noopener">GitHub</a>, and the live docs are at <a href="https://arch-server.tanmaytiwari.me" target="_blank" rel="noopener">arch-server.tanmaytiwari.me</a>.</p>
+<p>Next I want to connect it to some ESP8266 experiments around the house. That is a post for another day.</p>
+    </article>
+    <nav class="post-nav" aria-label="More posts"><span></span><span></span></nav>
+  </main>
+
+  <footer class="foot">
+    <a href="mailto:tiwaritanmay1021@gmail.com">tiwaritanmay1021@gmail.com</a>
+    <nav aria-label="Elsewhere">
+      <a href="https://github.com/tanmayhutt" target="_blank" rel="noopener me">GitHub</a>
+      <a href="https://www.linkedin.com/in/tanmay-tiwari-72719526a/" target="_blank" rel="noopener me">LinkedIn</a>
+      <a href="https://x.com/tanmayhutt" target="_blank" rel="noopener me">X</a>
+      <a href="/feed.xml">RSS</a>
+    </nav>
+  </footer>
+  <script src="/script.js" defer></script>
+</body>
+</html>

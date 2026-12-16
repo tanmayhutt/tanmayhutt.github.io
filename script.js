@@ -1,14 +1,11 @@
 (() => {
   'use strict';
 
-  const $ = (s, el = document) => el.querySelector(s);
-  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const root = document.documentElement;
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* Year and clock */
-  $$('[data-year]').forEach(el => { el.textContent = new Date().getFullYear(); });
-  const clock = $('[data-clock]');
+  /* Clock */
+  const clock = document.querySelector('[data-clock]');
   if (clock) {
     const fmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', hour12: false });
     const tick = () => { clock.textContent = `${fmt.format(new Date())} IST`; };
@@ -16,147 +13,129 @@
     setInterval(tick, 15000);
   }
 
-  /* Theme toggle: system default, remembered once chosen */
-  const toggle = $('[data-theme-toggle]');
-  const isDark = () => root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
-  const label = () => toggle && toggle.setAttribute('aria-label', isDark() ? 'Switch to light theme' : 'Switch to dark theme');
-  label();
-  toggle?.addEventListener('click', () => {
-    root.dataset.theme = isDark() ? 'light' : 'dark';
-    try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {}
-    label();
-  });
+  /* Mark the nav link for the section in view */
+  const navLinks = [...document.querySelectorAll('.bar nav a[href^="#"]')];
+  const targets = navLinks.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  if ('IntersectionObserver' in window && targets.length) {
+    const io = new IntersectionObserver(entries => entries.forEach(e => {
+      const link = navLinks.find(a => a.getAttribute('href') === `#${e.target.id}`);
+      if (link) e.isIntersecting ? link.setAttribute('aria-current', 'true') : link.removeAttribute('aria-current');
+    }), { rootMargin: '-40% 0px -55% 0px' });
+    targets.forEach(t => io.observe(t));
+  }
 
-  /* Index: filters and search */
-  const rows = $$('.row');
-  const tools = $('[data-tools]');
-  const search = $('[data-search]');
-  const empty = $('[data-empty]');
-  let filter = 'all';
+  /* LED name board */
+  const canvas = document.querySelector('[data-led]');
+  const heading = document.querySelector('.name-text');
+  if (!canvas || !heading || !canvas.getContext) return;
 
-  if (tools && rows.length) {
-    tools.hidden = false;
-    const counts = { all: rows.length };
-    rows.forEach(r => { counts[r.dataset.cat] = (counts[r.dataset.cat] || 0) + 1; });
-    $$('[data-count]', tools).forEach(el => { el.textContent = counts[el.dataset.count] || 0; });
+  // 5 x 7 glyphs, one string per row, drawn for this site.
+  const FONT = {
+    A: ['01110', '10001', '10001', '11111', '10001', '10001', '10001'],
+    I: ['11111', '00100', '00100', '00100', '00100', '00100', '11111'],
+    M: ['10001', '11011', '10101', '10101', '10001', '10001', '10001'],
+    N: ['10001', '11001', '10101', '10011', '10001', '10001', '10001'],
+    R: ['11110', '10001', '10001', '11110', '10100', '10010', '10001'],
+    T: ['11111', '00100', '00100', '00100', '00100', '00100', '00100'],
+    W: ['10001', '10001', '10001', '10101', '10101', '11011', '10001'],
+    Y: ['10001', '10001', '01010', '00100', '00100', '00100', '00100'],
+    ' ': ['000', '000', '000', '000', '000', '000', '000'],
+  };
+  const COLORS = ['#ff5a2a', '#ffb020', '#3ddc97'];
+  const ctx = canvas.getContext('2d');
+  let cells = [], cols = 0, rows = 0, cell = 0, dpr = 1, mx = -1e4, my = -1e4, raf = 0, start = 0;
 
-    const apply = () => {
-      const q = (search.value || '').trim().toLowerCase();
-      let shown = 0;
-      rows.forEach(r => {
-        const text = $('summary', r).textContent.toLowerCase();
-        const ok = (filter === 'all' || r.dataset.cat === filter) && (!q || text.includes(q));
-        r.hidden = !ok;
-        if (ok) shown++;
+  // Lay the words out on one line when wide enough, two lines otherwise.
+  const layout = () => {
+    const words = heading.textContent.trim().toUpperCase().split(/\s+/);
+    const wide = canvas.parentElement.clientWidth > 640;
+    const lines = wide ? [words.join(' ')] : words;
+    const lineWidth = s => [...s].reduce((w, ch) => w + (FONT[ch] || FONT[' '])[0].length + 1, 0) - 1;
+    cols = Math.max(...lines.map(lineWidth)) + 2;
+    rows = lines.length * 8 + 1;
+    const lit = new Set();
+    lines.forEach((line, li) => {
+      let x = 1;
+      [...line].forEach(ch => {
+        const g = FONT[ch] || FONT[' '];
+        g.forEach((r, y) => [...r].forEach((bit, dx) => { if (bit === '1') lit.add(`${x + dx},${1 + li * 8 + y}`); }));
+        x += g[0].length + 1;
       });
-      empty.hidden = shown > 0;
-    };
+    });
+    cells = [];
+    for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
+      cells.push({ x, y, on: lit.has(`${x},${y}`), wave: Math.random() * 6.28 });
+    }
+  };
 
-    $$('[data-filter]', tools).forEach(btn => btn.addEventListener('click', () => {
-      filter = btn.dataset.filter;
-      $$('[data-filter]', tools).forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
-      apply();
-    }));
-    search.addEventListener('input', apply);
-    search.addEventListener('keydown', e => {
-      if (e.key === 'Escape') { search.value = ''; apply(); search.blur(); }
-    });
-    $('[data-reset]')?.addEventListener('click', () => {
-      search.value = '';
-      filter = 'all';
-      $$('[data-filter]', tools).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.filter === 'all')));
-      apply();
-      search.focus();
-    });
-    document.addEventListener('keydown', e => {
-      const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName) || document.activeElement?.isContentEditable;
-      if (e.key === '/' && !typing && !e.metaKey && !e.ctrlKey && !e.altKey) {
-        e.preventDefault();
-        search.focus();
+  const size = () => {
+    layout();
+    dpr = Math.min(devicePixelRatio || 1, 2);
+    const w = canvas.parentElement.clientWidth;
+    cell = w / cols;
+    canvas.width = Math.round(w * dpr);
+    canvas.height = Math.round(cell * rows * dpr);
+    canvas.style.height = `${cell * rows}px`;
+    draw(performance.now());
+  };
+
+  const draw = now => {
+    raf = 0;
+    if (!start) start = now;
+    const t = (now - start) / 1000;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    const r = cell * 0.36;
+    const reach = cell * 6;
+    let busy = false;
+    for (const c of cells) {
+      const cx = (c.x + 0.5) * cell, cy = (c.y + 0.5) * cell;
+      // Power-on sweep from left to right on first paint.
+      const reveal = reduceMotion ? 1 : Math.min(1, Math.max(0, t * 1.6 - c.x / cols));
+      if (reveal < 1) busy = true;
+      const d = Math.hypot(cx - mx, cy - my);
+      const near = d < reach ? 1 - d / reach : 0;
+      if (c.on) {
+        ctx.fillStyle = near > 0.05 ? COLORS[(c.x + c.y) % COLORS.length] : '#ecebe6';
+        ctx.globalAlpha = (0.88 + 0.12 * Math.sin(t * 2 + c.wave) * (reduceMotion ? 0 : 1)) * reveal;
+        if (near > 0.05) { ctx.shadowColor = ctx.fillStyle; ctx.shadowBlur = cell * near; }
+        ctx.beginPath();
+        ctx.arc(cx, cy, r * (1 + near * 0.25), 0, 6.283);
+        ctx.fill();
+        ctx.shadowBlur = 0;
+      } else {
+        ctx.fillStyle = near > 0 ? '#ff5a2a' : '#ecebe6';
+        ctx.globalAlpha = 0.07 + near * 0.28;
+        ctx.beginPath();
+        ctx.arc(cx, cy, r * 0.62, 0, 6.283);
+        ctx.fill();
       }
+    }
+    ctx.globalAlpha = 1;
+    if (busy && !reduceMotion) schedule();
+  };
+
+  const schedule = () => { if (!raf) raf = requestAnimationFrame(draw); };
+
+  root.classList.add('led-ready');
+  size();
+  new ResizeObserver(() => size()).observe(canvas.parentElement);
+
+  if (matchMedia('(hover: hover)').matches) {
+    canvas.addEventListener('pointermove', e => {
+      const b = canvas.getBoundingClientRect();
+      mx = e.clientX - b.left; my = e.clientY - b.top;
+      schedule();
     });
+    canvas.addEventListener('pointerleave', () => { mx = my = -1e4; schedule(); });
   }
-
-  /* Floating screenshot preview on hover, fine pointers only */
-  const peek = $('[data-peek]');
-  const peekImg = $('[data-peek-img]');
-  if (peek && matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    let x = 0, y = 0, raf = 0, active = null;
-    const place = () => {
-      raf = 0;
-      const w = peek.offsetWidth, h = peek.offsetHeight;
-      const px = Math.min(x + 24, innerWidth - w - 16);
-      const py = Math.min(Math.max(y - h / 2, 72), innerHeight - h - 16);
-      peek.style.transform = `translate3d(${px}px, ${py}px, 0) scale(${active ? 1 : .94})`;
-    };
-    const hide = () => { active = null; peek.classList.remove('on'); };
-    rows.filter(r => r.dataset.preview).forEach(r => {
-      const s = $('summary', r);
-      s.addEventListener('pointerenter', e => {
-        if (r.open) return;
-        active = r;
-        if (peekImg.getAttribute('src') !== r.dataset.preview) peekImg.src = r.dataset.preview;
-        x = e.clientX; y = e.clientY;
-        place();
-        peek.classList.add('on');
-      });
-      s.addEventListener('pointermove', e => {
-        x = e.clientX; y = e.clientY;
-        if (!raf) raf = requestAnimationFrame(place);
-      });
-      s.addEventListener('pointerleave', hide);
-      r.addEventListener('toggle', () => { if (r.open) hide(); });
-    });
-    addEventListener('scroll', hide, { passive: true });
-  }
-
-  /* Open a row when the page is linked to it, and keep one open at a time on small screens */
-  rows.forEach(r => r.addEventListener('toggle', () => {
-    if (!r.open || innerWidth > 760) return;
-    rows.forEach(o => { if (o !== r) o.open = false; });
-    const top = r.getBoundingClientRect().top;
-    if (top < 60) r.scrollIntoView({ block: 'start', behavior: reduceMotion ? 'auto' : 'smooth' });
-  }));
-
-  /* Section-aware navigation */
-  const links = $$('.bar nav a[href^="#"]');
-  const sections = links.map(a => $(a.getAttribute('href'))).filter(Boolean);
-  if ('IntersectionObserver' in window && sections.length) {
-    const io = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (!entry.isIntersecting) return;
-        links.forEach(a => {
-          if (a.getAttribute('href') === `#${entry.target.id}`) a.setAttribute('aria-current', 'true');
-          else a.removeAttribute('aria-current');
-        });
-      });
-    }, { rootMargin: '-45% 0px -50% 0px' });
-    sections.forEach(s => io.observe(s));
-  }
-
-  /* Recently pushed, refreshed from GitHub when available */
-  const list = $('[data-activity]');
-  const source = $('[data-activity-source]');
-  if (list && 'fetch' in window) {
-    const ctrl = new AbortController();
-    setTimeout(() => ctrl.abort(), 6000);
-    fetch('https://api.github.com/users/tanmayhutt/repos?sort=pushed&per_page=12', { signal: ctrl.signal, headers: { Accept: 'application/vnd.github+json' } })
-      .then(r => (r.ok ? r.json() : Promise.reject(r.status)))
-      .then(repos => {
-        const own = repos.filter(r => !r.fork && r.name !== 'tanmayhutt.github.io').slice(0, 5);
-        if (own.length < 3) return;
-        const day = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short' });
-        list.replaceChildren(...own.map(r => {
-          const li = document.createElement('li');
-          const a = document.createElement('a');
-          a.href = r.html_url; a.target = '_blank'; a.rel = 'noopener';
-          const b = document.createElement('b'); b.textContent = r.name;
-          const t = document.createElement('time'); t.dateTime = r.pushed_at; t.textContent = day.format(new Date(r.pushed_at));
-          a.append(b, t); li.append(a);
-          return li;
-        }));
-        if (source) source.textContent = 'live from GitHub';
-      })
-      .catch(() => {});
+  // A slow shimmer while the board is on screen, skipped for reduced motion.
+  if (!reduceMotion && 'IntersectionObserver' in window) {
+    let visible = false, timer = 0;
+    new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting;
+      clearInterval(timer);
+      if (visible) timer = setInterval(schedule, 120);
+    }).observe(canvas);
   }
 })();

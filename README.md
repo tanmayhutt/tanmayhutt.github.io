@@ -1,13 +1,23 @@
-# Tanmay Tiwari, portfolio
+# Tanmay Tiwari, portfolio and writing
 
-Source for [tanmaytiwari.me](https://tanmaytiwari.me): an index of projects, with a short about section and contact links.
+Source for [tanmaytiwari.me](https://tanmaytiwari.me): projects on an LED-style board, and a small Markdown blog.
+
+## Write a post
+
+1. Copy `posts/_template.md` to `posts/YYYY-MM-DD-short-name.md`.
+2. Fill in `title`, `date`, `description`, and `icon`, and set `draft: false`.
+3. Write the post in Markdown below the second `---`.
+4. Run `python3 build.py`.
+5. Preview with `python3 -m http.server 8765`, then commit and push.
+
+The build writes `writing/`, `feed.xml`, `sitemap.xml`, the pixel icons in `assets/px/`, and the latest three posts on the home page. Never edit those by hand. Posts with `draft: true` and files starting with `_` are skipped.
 
 ## Structure
 
-- `index.html` holds all content. Every project is a native `details` row, so the page reads fully without JavaScript.
-- `style.css` holds the paper and ink visual system, with a dark theme that follows the system setting or the toggle.
-- `script.js` adds the clock, theme toggle, project filters and search (press `/`), hover screenshots, and a live "recently pushed" list from the GitHub API with a static fallback.
-- `assets/` holds the portrait and project screenshots taken from each project's own repository.
-- `404.html`, `robots.txt`, and `sitemap.xml` cover routing and discovery.
+- `index.html` is the home page. The block between `<!-- posts:start -->` and `<!-- posts:end -->` is filled by the build.
+- `style.css` styles every page.
+- `script.js` draws the name as LED dots, runs the clock, and marks the active nav link. All content reads fine without it.
+- `build.py` is the blog and icon builder. Standard library only, no install step.
+- `.nojekyll` stops GitHub Pages from running Jekyll over the Markdown files.
 
-Plain HTML, CSS, and JavaScript with no build step or dependencies. GitHub Pages publishes `main` through the custom domain in `CNAME`.
+Plain HTML, CSS, JavaScript, and one Python script. GitHub Pages publishes `main` through the custom domain in `CNAME`.

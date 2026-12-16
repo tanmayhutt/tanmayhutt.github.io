@@ -4,508 +4,190 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Tanmay Tiwari | Student developer, Bengaluru</title>
-  <meta name="description" content="Tanmay Tiwari is an engineering student in Bengaluru who builds developer tools, machine learning utilities, self-hosted servers, and small hardware experiments.">
-  <meta name="theme-color" content="#f2f0ea" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0f0f0e" media="(prefers-color-scheme: dark)">
-  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Tanmay Tiwari is an engineering student in Bengaluru who builds developer tools, machine learning utilities, self-hosted servers, and small hardware experiments, and writes about them.">
+  <meta name="theme-color" content="#0c0c0b">
+  <meta name="color-scheme" content="dark">
   <link rel="canonical" href="https://tanmaytiwari.me/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Tanmay Tiwari | Student developer, Bengaluru">
-  <meta property="og:description" content="An index of software, servers, ML tools, and hardware experiments.">
+  <meta property="og:description" content="Projects and writing on software, servers, ML tools, and hardware experiments.">
   <meta property="og:url" content="https://tanmaytiwari.me/">
   <meta property="og:image" content="https://tanmaytiwari.me/assets/tanmay.jpg">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:site" content="@tanmayhutt">
+  <link rel="alternate" type="application/rss+xml" title="Tanmay Tiwari, writing" href="/feed.xml">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/style.css">
-  <script>
-    document.documentElement.classList.add('js');
-    try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}
-  </script>
+  <script>document.documentElement.classList.add('js')</script>
 </head>
-<body>
+<body class="page-home">
   <a class="skip" href="#main">Skip to content</a>
 
   <header class="bar">
-    <a class="brand" href="#top" aria-label="Tanmay Tiwari, back to top"><b>TT</b><span>Tanmay Tiwari</span></a>
+    <a class="brand" href="/" aria-label="Tanmay Tiwari, home"><img src="/favicon.svg" alt="" width="24" height="24"><span>Tanmay Tiwari</span></a>
     <nav aria-label="Primary">
-      <a href="#index">Index</a>
-      <a href="#about">About</a>
-      <a href="#contact">Contact</a>
+      <a href="#work">Projects</a>
+      <a href="/writing/">Writing</a>
+      <a href="https://github.com/tanmayhutt" target="_blank" rel="noopener">GitHub</a>
       <a href="/resume/" target="_blank" rel="noopener">Résumé</a>
     </nav>
-    <div class="bar-tools">
-      <span class="clock" title="Local time in Bengaluru"><span data-clock>IST</span></span>
-      <button class="theme" type="button" data-theme-toggle aria-label="Switch colour theme">
-        <svg class="sun" aria-hidden="true" viewBox="0 0 16 16"><circle cx="8" cy="8" r="3"/><path d="M8 1v1.5M8 13.5V15M1 8h1.5M13.5 8H15M3 3l1 1M12 12l1 1M3 13l1-1M12 4l1-1"/></svg>
-        <svg class="moon" aria-hidden="true" viewBox="0 0 16 16"><path d="M13.5 9.5A5.5 5.5 0 0 1 6.5 2.5a5.5 5.5 0 1 0 7 7Z"/></svg>
-      </button>
-    </div>
   </header>
 
   <main id="main">
-    <!-- Intro -->
-    <section class="intro" id="top" aria-labelledby="name">
-      <div class="intro-text">
-        <p class="kicker"><span class="dot" aria-hidden="true"></span>Student developer / Bengaluru, India</p>
-        <h1 id="name">Tanmay<br>Tiwari</h1>
-        <p class="lede">I build developer tools, machine learning utilities, self-hosted servers and small hardware experiments, then put them on the internet. Engineering student at Dayananda Sagar College of Engineering, class of 2028.</p>
-        <div class="intro-links">
-          <a class="btn solid" href="#index">Browse the index <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M8 3v10M4 9l4 4 4-4"/></svg></a>
-          <a class="btn" href="mailto:tiwaritanmay1021@gmail.com">tiwaritanmay1021@gmail.com</a>
-        </div>
+    <!-- Hero: the name is drawn as LED pixels by script.js, the h1 text stays for readers and no-JS -->
+    <section class="hero" aria-labelledby="name">
+      <div class="marquee" data-marquee>
+        <canvas data-led aria-hidden="true"></canvas>
+        <h1 id="name" class="name-text">Tanmay Tiwari</h1>
       </div>
-
-      <figure class="intro-photo">
-        <img src="/assets/tanmay.jpg" alt="Tanmay Tiwari" width="800" height="1000">
-        <figcaption><span>Fig. 01</span><span>The person behind the repositories</span></figcaption>
-      </figure>
-
-      <dl class="facts">
-        <div><dt>Projects in this index</dt><dd>12</dd></div>
-        <div><dt>Merged PRs, Toyota Connected</dt><dd>2</dd></div>
-        <div><dt>Published on PyPI</dt><dd>thwip</dd></div>
-        <div><dt>Stars on dotfiles</dt><dd>14</dd></div>
-      </dl>
+      <div class="hero-row">
+        <p class="hero-lede">Student developer in Bengaluru. I build developer tools, ML utilities, self-hosted servers and small hardware experiments, then write about how they work.</p>
+        <ul class="hero-meta">
+          <li><span class="led-dot" aria-hidden="true"></span><span data-clock>IST</span> in Bengaluru</li>
+          <li>B.E. at DSCE, class of 2028</li>
+          <li><a href="mailto:tiwaritanmay1021@gmail.com">tiwaritanmay1021@gmail.com</a></li>
+        </ul>
+      </div>
     </section>
 
-    <!-- Index -->
-    <section class="index" id="index" aria-labelledby="index-title">
-      <header class="index-head">
-        <div>
-          <p class="label">01 / Index</p>
-          <h2 id="index-title">Things I have built</h2>
-        </div>
-        <p class="index-note">Open any row for details, links and screenshots. Newest first.</p>
+    <!-- Projects -->
+    <section class="block" id="work" aria-labelledby="work-title">
+      <header class="block-head">
+        <h2 id="work-title">Projects</h2>
+        <a href="https://github.com/tanmayhutt?tab=repositories" target="_blank" rel="noopener">All repositories</a>
       </header>
 
-      <div class="tools" data-tools hidden>
-        <div class="filters" role="group" aria-label="Filter by area">
-          <button type="button" aria-pressed="true" data-filter="all">All <span data-count="all"></span></button>
-          <button type="button" aria-pressed="false" data-filter="product">Products <span data-count="product"></span></button>
-          <button type="button" aria-pressed="false" data-filter="ai">AI and data <span data-count="ai"></span></button>
-          <button type="button" aria-pressed="false" data-filter="systems">Systems <span data-count="systems"></span></button>
-          <button type="button" aria-pressed="false" data-filter="hardware">Hardware <span data-count="hardware"></span></button>
-        </div>
-        <label class="search">
-          <span class="sr">Search projects</span>
-          <svg aria-hidden="true" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg>
-          <input type="search" placeholder="Search by name or stack" data-search autocomplete="off">
-          <kbd aria-hidden="true">/</kbd>
-        </label>
+      <ul class="cards">
+        <li class="card">
+          <div class="tile"><img src="/assets/px/terminal.svg" alt="" width="120" height="120"></div>
+          <div class="card-top"><h3><a href="https://github.com/tanmayhutt/thwip-cli" target="_blank" rel="noopener">thwip</a></h3><span>2026</span></div>
+          <p class="where">pypi.org/project/thwip</p>
+          <p>A terminal app that finds the coding agents on your machine and lets one conversation move between seven model providers without losing its history.</p>
+        </li>
+        <li class="card">
+          <div class="tile"><img src="/assets/px/chart.svg" alt="" width="120" height="120"></div>
+          <div class="card-top"><h3><a href="https://ml.tanmaytiwari.me" target="_blank" rel="noopener">ML Help</a></h3><span>2026</span></div>
+          <p class="where">ml.tanmaytiwari.me</p>
+          <p>Upload a table and pick a column. It races 13 scikit-learn models, stacks the best three, and explains the winner in plain words with runnable Python.</p>
+        </li>
+        <li class="card">
+          <div class="tile"><img src="/assets/px/blend.svg" alt="" width="120" height="120"></div>
+          <div class="card-top"><h3><a href="https://blend.tanmaytiwari.me" target="_blank" rel="noopener">Blend</a></h3><span>2026</span></div>
+          <p class="where">blend.tanmaytiwari.me</p>
+          <p>Two people connect YouTube with read-only access and get a shared, guided reveal of where their tastes overlap. No watch history is ever read.</p>
+        </li>
+        <li class="card">
+          <div class="tile"><img src="/assets/px/server.svg" alt="" width="120" height="120"></div>
+          <div class="card-top"><h3><a href="https://arch-server.tanmaytiwari.me" target="_blank" rel="noopener">Arch server</a></h3><span>2026</span></div>
+          <p class="where">arch-server.tanmaytiwari.me</p>
+          <p>A laptop with a dying screen, rebuilt as a headless Arch Linux node for storage, SSH and a public site, without forwarding a single port.</p>
+        </li>
+        <li class="card">
+          <div class="tile"><img src="/assets/px/receipt.svg" alt="" width="120" height="120"></div>
+          <div class="card-top"><h3><a href="https://github.com/tanmayhutt/ledgerlocal" target="_blank" rel="noopener">LedgerLocal</a></h3><span>2026</span></div>
+          <p class="where">github.com/tanmayhutt/ledgerlocal</p>
+          <p>Reads invoice photos and PDFs with a local Gemma 4 model, then checks the GSTIN and tax maths in plain Python. Nothing is uploaded.</p>
+        </li>
+        <li class="card">
+          <div class="tile"><img src="/assets/px/film.svg" alt="" width="120" height="120"></div>
+          <div class="card-top"><h3><a href="https://filmedin.tanmaytiwari.me" target="_blank" rel="noopener">FilmedIn</a></h3><span>2026</span></div>
+          <p class="where">filmedin.tanmaytiwari.me</p>
+          <p>A library for the films and shows you have watched, with collections, cast filmographies and taste comparisons. Self-hosted with automatic rollback.</p>
+        </li>
+        <li class="card">
+          <div class="tile"><img src="/assets/px/target.svg" alt="" width="120" height="120"></div>
+          <div class="card-top"><h3><a href="https://sih26169.blankpoint.club/" target="_blank" rel="noopener">ARGUS</a></h3><span>2026</span></div>
+          <p class="where">Smart India Hackathon 2026, ISRO SAC</p>
+          <p>A virtual camera that keeps a moving beacon centred for free-space optical links. Built with Team BlankPoint, it locks on in under two seconds.</p>
+        </li>
+        <li class="card">
+          <div class="tile"><img src="/assets/px/wind.svg" alt="" width="120" height="120"></div>
+          <div class="card-top"><h3><a href="https://fsatww.vercel.app" target="_blank" rel="noopener">Wind Forecast Desk</a></h3><span>2026</span></div>
+          <p class="where">fsatww.vercel.app</p>
+          <p>Shows the wind forecast a power buyer actually had when the auction closed, and how far off it tends to be, so they can buy with a known margin.</p>
+        </li>
+        <li class="card">
+          <div class="tile"><img src="/assets/px/chip.svg" alt="" width="120" height="120"></div>
+          <div class="card-top"><h3><a href="https://github.com/tanmayhutt/max-payne-2-web" target="_blank" rel="noopener">MP2 Web</a></h3><span>2026</span></div>
+          <p class="where">github.com/tanmayhutt/max-payne-2-web</p>
+          <p>A personal browser port of a 2003 PC game: x86 translated to C, compiled to WebAssembly, with Direct3D 8 running on WebGL 2. No game files included.</p>
+        </li>
+        <li class="card">
+          <div class="tile"><img src="/assets/px/wifi.svg" alt="" width="120" height="120"></div>
+          <div class="card-top"><h3><a href="https://github.com/tanmayhutt/WiFiSense" target="_blank" rel="noopener">WiFiSense</a></h3><span>2026</span></div>
+          <p class="where">ESP8266 firmware</p>
+          <p>Notices when someone walks through a room by watching how the Wi-Fi signal wobbles. No camera, no extra sensor.</p>
+        </li>
+        <li class="card">
+          <div class="tile"><img src="/assets/px/egg.svg" alt="" width="120" height="120"></div>
+          <div class="card-top"><h3><a href="https://github.com/tanmayhutt/egg-segmentation-tracking" target="_blank" rel="noopener">Egg tracking</a></h3><span>2026</span></div>
+          <p class="where">Segment Anything, PyTorch</p>
+          <p>A hand-written segmenter scored against SAM masks, improved from 0.19 to 0.47 mean IoU over eight logged versions, plus per-egg video tracking.</p>
+        </li>
+        <li class="card">
+          <div class="tile"><img src="/assets/px/tiles.svg" alt="" width="120" height="120"></div>
+          <div class="card-top"><h3><a href="https://github.com/tanmayhutt/hyprland-dotfiles" target="_blank" rel="noopener">Hyprland dotfiles</a></h3><span>2025</span></div>
+          <p class="where">14 stars on GitHub</p>
+          <p>The keyboard-driven Arch Linux desktop I use every day, with colours that follow the wallpaper.</p>
+        </li>
+      </ul>
+
+      <div class="also">
+        <h3 class="label">Also</h3>
+        <ul>
+          <li><a href="https://github.com/toyota-connected/ivi-homescreen-plugins/pull/206" target="_blank" rel="noopener">Two merged PRs at Toyota Connected</a><span>C++ storage check and a CI fix in ivi-homescreen-plugins</span></li>
+          <li><a href="https://github.com/Sumed-Sreedhar/Road_Surface_Monitoring_Device/tree/feature/add-web-dashboard" target="_blank" rel="noopener">Road Condition Monitoring</a><span>STM32 and ESP32 pothole mapping, team project</span></li>
+          <li><a href="https://github.com/tanmayhutt/typetrace-app" target="_blank" rel="noopener">TypeTrace</a><span>Electron app for live typing speed</span></li>
+          <li><a href="https://github.com/tanmayhutt/extract-what" target="_blank" rel="noopener">Extract What</a><span>WhatsApp chat stats, computed in the browser</span></li>
+        </ul>
       </div>
+    </section>
 
-      <div class="table">
-        <div class="thead" aria-hidden="true">
-          <span>No.</span><span>Project</span><span>What it is</span><span>Stack</span><span>Year</span><span></span>
-        </div>
-
-        <details class="row" data-cat="systems">
-          <summary>
-            <span class="n">01</span>
-            <span class="name">thwip</span>
-            <span class="kind">Terminal multiplexer for coding agents</span>
-            <span class="stack">Python / TUI</span>
-            <span class="year">2026</span>
-            <i class="plus" aria-hidden="true"></i>
-          </summary>
-          <div class="detail">
-            <div class="copy">
-              <p>A Python CLI that finds the AI coding agents installed on your machine and lets one conversation move between providers mid-session, without losing the history.</p>
-              <ul>
-                <li>Routes one conversation across seven model providers in a single streaming terminal.</li>
-                <li>Tool calls stay inside the workspace and ask before changing any file.</li>
-                <li>Detects rate limits from provider headers and offers a ready fallback model.</li>
-              </ul>
-              <p class="links"><a href="https://pypi.org/project/thwip/" target="_blank" rel="noopener">PyPI</a><a href="https://thwip.tanmaytiwari.me" target="_blank" rel="noopener">Website</a><a href="https://github.com/tanmayhutt/thwip-cli" target="_blank" rel="noopener">Source</a></p>
-            </div>
-            <div class="media spec">
-              <pre><code><span class="c"># install</span>
-pip install --upgrade thwip-cli
-
-<span class="c"># then, inside any project</span>
-thwip
-/model    switch provider
-/resume   carry the context over</code></pre>
-            </div>
-          </div>
-        </details>
-
-        <details class="row" data-cat="ai">
-          <summary>
-            <span class="n">02</span>
-            <span class="name">ML Help</span>
-            <span class="kind">Find the best model for a table, explained</span>
-            <span class="stack">Python / scikit-learn</span>
-            <span class="year">2026</span>
-            <i class="plus" aria-hidden="true"></i>
-          </summary>
-          <div class="detail">
-            <div class="copy">
-              <p>Upload a dataset, pick a column, and get the best model for it in plain words. Every result ships with the full Python code to reproduce it.</p>
-              <ul>
-                <li>Cross-validates 13 classifiers or regressors on the same folds, then stacks the top three.</li>
-                <li>Each training job runs in its own process with a memory limit and a deadline.</li>
-                <li>Clustering, PCA, t-SNE and outlier detection for tables without a target.</li>
-              </ul>
-              <p class="links"><a href="https://ml.tanmaytiwari.me" target="_blank" rel="noopener">Live</a><a href="https://github.com/tanmayhutt/ml-help" target="_blank" rel="noopener">Source</a></p>
-            </div>
-            <div class="media spec">
-              <ol class="steps">
-                <li><b>01</b>Upload a CSV</li>
-                <li><b>02</b>Read the cleaning plan</li>
-                <li><b>03</b>Race 13 models</li>
-                <li><b>04</b>Ensemble and tune the winner</li>
-                <li><b>05</b>Download the model and notebook</li>
-              </ol>
-            </div>
-          </div>
-        </details>
-
-        <details class="row" data-cat="product">
-          <summary>
-            <span class="n">03</span>
-            <span class="name">Blend</span>
-            <span class="kind">Compare YouTube tastes with one other person</span>
-            <span class="stack">React / FastAPI / MongoDB</span>
-            <span class="year">2026</span>
-            <i class="plus" aria-hidden="true"></i>
-          </summary>
-          <div class="detail">
-            <div class="copy">
-              <p>A private two-person experience. Each person connects their own Google account with read-only access, and both see the same guided reveal of what they share and where they differ.</p>
-              <ul>
-                <li>Single-use invitations that expire after two hours.</li>
-                <li>No watch history is read and nothing is changed on either account.</li>
-                <li>Sign-out, disconnection and permanent deletion live in account settings.</li>
-              </ul>
-              <p class="links"><a href="https://blend.tanmaytiwari.me" target="_blank" rel="noopener">Live</a><a href="https://github.com/tanmayhutt/blend" target="_blank" rel="noopener">Source</a></p>
-            </div>
-            <div class="media spec">
-              <ol class="steps">
-                <li><b>Host</b>Connects Google, snapshot prepared</li>
-                <li><b>Invite</b>Single-use link, two hours</li>
-                <li><b>Guest</b>Reads the sharing notice, connects</li>
-                <li><b>Reveal</b>Overlap, differences, recommendations</li>
-              </ol>
-            </div>
-          </div>
-        </details>
-
-        <details class="row" data-cat="product" data-preview="/assets/filmedin.webp">
-          <summary>
-            <span class="n">04</span>
-            <span class="name">FilmedIn</span>
-            <span class="kind">A library for films and shows you have watched</span>
-            <span class="stack">React / Express / MongoDB</span>
-            <span class="year">2026</span>
-            <i class="plus" aria-hidden="true"></i>
-          </summary>
-          <div class="detail">
-            <div class="copy">
-              <p>A full-stack movie and TV tracker with viewing states, custom collections, member discovery, cast filmographies and taste comparisons.</p>
-              <ul>
-                <li>Google sign-in, HTTP-only sessions, ownership checks and rate limits.</li>
-                <li>Self-hosted in Docker behind Caddy, deployed by GitHub Actions with rollback.</li>
-              </ul>
-              <p class="links"><a href="https://filmedin.tanmaytiwari.me" target="_blank" rel="noopener">Live</a><a href="https://github.com/tanmayhutt/FilmedIn" target="_blank" rel="noopener">Source</a></p>
-            </div>
-            <figure class="media"><img src="/assets/filmedin.webp" alt="FilmedIn social preview card" width="1200" height="630" loading="lazy"></figure>
-          </div>
-        </details>
-
-        <details class="row" data-cat="ai" data-preview="/assets/ledgerlocal.webp">
-          <summary>
-            <span class="n">05</span>
-            <span class="name">LedgerLocal</span>
-            <span class="kind">Invoice reader that never uploads a bill</span>
-            <span class="stack">Python / Gemma 4 / llama.cpp</span>
-            <span class="year">2026</span>
-            <i class="plus" aria-hidden="true"></i>
-          </summary>
-          <div class="detail">
-            <div class="copy">
-              <p>Drop in receipt photos or PDF invoices. The Mac reads the text, a local Gemma 4 model pulls out the fields, and plain Python checks the GSTIN and tax maths before you export a CSV.</p>
-              <ul>
-                <li>On-device OCR and a model that runs on the same laptop. Nothing leaves it.</li>
-                <li>Every extracted value must appear in the bill text, so guesses are removed.</li>
-              </ul>
-              <p class="links"><a href="https://github.com/tanmayhutt/ledgerlocal" target="_blank" rel="noopener">Source</a></p>
-            </div>
-            <figure class="media"><img src="/assets/ledgerlocal.webp" alt="LedgerLocal showing two extracted invoices, one flagged for a GSTIN and total mismatch" width="1400" height="986" loading="lazy"></figure>
-          </div>
-        </details>
-
-        <details class="row" data-cat="ai">
-          <summary>
-            <span class="n">06</span>
-            <span class="name">ARGUS</span>
-            <span class="kind">Virtual camera tracking for optical links</span>
-            <span class="stack">Python / Computer vision</span>
-            <span class="year">2026</span>
-            <i class="plus" aria-hidden="true"></i>
-          </summary>
-          <div class="detail">
-            <div class="copy">
-              <p>Built with Team BlankPoint for Smart India Hackathon 2026, problem statement 26169 from ISRO's Space Applications Centre. A simulated camera keeps a moving beacon centred for the coarse stage of free-space optical communication.</p>
-              <ul>
-                <li>Every run is measured against the problem statement's limits and writes its own report.</li>
-                <li>The same engine reads the evaluators' 30 fps test videos.</li>
-              </ul>
-              <p class="links"><a href="https://sih26169.blankpoint.club/" target="_blank" rel="noopener">Demo</a><a href="https://github.com/tanmayhutt/SIH26169" target="_blank" rel="noopener">Source</a></p>
-            </div>
-            <div class="media spec">
-              <table class="mini">
-                <caption>Clear sky, measured vs limit</caption>
-                <tr><th scope="row">Acquisition</th><td>0.60 to 1.33 s</td><td>2 s</td></tr>
-                <tr><th scope="row">Tracking error</th><td>2.1 to 3.7 px</td><td>10 px</td></tr>
-                <tr><th scope="row">Lock retention</th><td>100%</td><td>95%</td></tr>
-                <tr><th scope="row">Speed</th><td>195 to 218 FPS</td><td>20 FPS</td></tr>
-              </table>
-            </div>
-          </div>
-        </details>
-
-        <details class="row" data-cat="systems" data-preview="/assets/arch-server.webp">
-          <summary>
-            <span class="n">07</span>
-            <span class="name">Arch server</span>
-            <span class="kind">An old laptop turned headless server</span>
-            <span class="stack">Arch Linux / Docker / Cloudflare</span>
-            <span class="year">2026</span>
-            <i class="plus" aria-hidden="true"></i>
-          </summary>
-          <div class="detail">
-            <div class="copy">
-              <p>A Lenovo IdeaPad with a failing screen, rebuilt as a headless Arch Linux node. It serves its own documentation site, private storage and remote administration without opening a port.</p>
-              <ul>
-                <li>Samba for storage, OpenSSH over Tailscale for admin.</li>
-                <li>Public traffic through a Cloudflare tunnel, remote shell behind Cloudflare Access.</li>
-                <li>The desktop sleeps until an HDMI cable is plugged in, saving about 500 MB of RAM.</li>
-              </ul>
-              <p class="links"><a href="https://arch-server.tanmaytiwari.me" target="_blank" rel="noopener">Docs</a><a href="https://github.com/tanmayhutt/arch-server" target="_blank" rel="noopener">Source</a></p>
-            </div>
-            <figure class="media"><img src="/assets/arch-server.webp" alt="Fastfetch output from the Arch Linux server" width="1200" height="509" loading="lazy"></figure>
-          </div>
-        </details>
-
-        <details class="row" data-cat="ai">
-          <summary>
-            <span class="n">08</span>
-            <span class="name">Wind Forecast Desk</span>
-            <span class="kind">How wrong the wind forecast was at auction time</span>
-            <span class="stack">JavaScript / Charts</span>
-            <span class="year">2026</span>
-            <i class="plus" aria-hidden="true"></i>
-          </summary>
-          <div class="detail">
-            <div class="copy">
-              <p>A portal for an electricity buying desk. It shows the national wind forecast that actually existed when the day-ahead auction closed, and measures how far off it tends to be.</p>
-              <ul>
-                <li>Scores only the forecast the buyer really had, not later reissues.</li>
-                <li>A bias-corrected number, learned from earlier days, cuts the typical hourly miss by about a quarter.</li>
-              </ul>
-              <p class="links"><a href="https://fsatww.vercel.app" target="_blank" rel="noopener">Live</a><a href="https://github.com/tanmayhutt/fsatww" target="_blank" rel="noopener">Source</a></p>
-            </div>
-            <div class="media spec">
-              <svg class="chart" viewBox="0 0 300 140" role="img" aria-label="Diagram: forecast line with a shaded expected range around it">
-                <path class="band" d="M0 70 C40 40 70 50 100 60 S160 100 200 80 S260 40 300 55 L300 95 C260 85 230 120 200 115 S150 130 100 100 S40 95 0 105 Z"/>
-                <path class="line" d="M0 88 C40 68 70 72 100 80 S160 115 200 98 S260 62 300 75"/>
-                <path class="actual" d="M0 92 C30 80 60 66 100 84 S150 120 200 104 S250 70 300 70"/>
-              </svg>
-              <p class="legend"><span class="k line"></span>Forecast at gate closure <span class="k actual"></span>Actual</p>
-            </div>
-          </div>
-        </details>
-
-        <details class="row" data-cat="systems">
-          <summary>
-            <span class="n">09</span>
-            <span class="name">MP2 Web</span>
-            <span class="kind">A 2003 PC game translated to WebAssembly</span>
-            <span class="stack">C / WebAssembly / WebGL 2</span>
-            <span class="year">2026</span>
-            <i class="plus" aria-hidden="true"></i>
-          </summary>
-          <div class="detail">
-            <div class="copy">
-              <p>A personal browser port of Max Payne 2. The game's x86 code is translated to C and compiled to WebAssembly, with small replacements for Direct3D 8, DirectSound and DirectInput running on web APIs.</p>
-              <ul>
-                <li>A port of the original program, not a rewrite.</li>
-                <li>The repository holds only the translator and host layer. No game files, ever.</li>
-              </ul>
-              <p class="links"><a href="https://github.com/tanmayhutt/max-payne-2-web" target="_blank" rel="noopener">Source</a></p>
-            </div>
-            <div class="media spec">
-              <ol class="steps">
-                <li><b>x86</b>Original Windows binary</li>
-                <li><b>C</b>Lifted by the translator</li>
-                <li><b>Wasm</b>Compiled with Emscripten</li>
-                <li><b>Host</b>Direct3D 8 on WebGL 2</li>
-              </ol>
-            </div>
-          </div>
-        </details>
-
-        <details class="row" data-cat="hardware">
-          <summary>
-            <span class="n">10</span>
-            <span class="name">WiFiSense</span>
-            <span class="kind">Room presence from Wi-Fi signal strength</span>
-            <span class="stack">C++ / ESP8266</span>
-            <span class="year">2026</span>
-            <i class="plus" aria-hidden="true"></i>
-          </summary>
-          <div class="detail">
-            <div class="copy">
-              <p>ESP8266 firmware that notices when someone moves through a room by watching how the Wi-Fi signal changes. No camera, no extra sensor.</p>
-              <ul>
-                <li>A Kalman filter and five other detectors vote on each reading.</li>
-                <li>Looks at the spread of the last 40 readings, not single values.</li>
-              </ul>
-              <p class="links"><a href="https://github.com/tanmayhutt/WiFiSense" target="_blank" rel="noopener">Source</a></p>
-            </div>
-            <div class="media spec">
-              <svg class="chart" viewBox="0 0 300 140" role="img" aria-label="Diagram: a calm signal, then a burst of variation when someone walks past">
-                <path class="line" d="M0 70 L20 68 L40 71 L60 69 L80 70 L100 69 L110 58 L118 86 L126 50 L134 92 L142 55 L150 88 L158 60 L166 80 L180 70 L200 71 L220 69 L240 70 L260 68 L280 70 L300 69"/>
-                <rect class="zone" x="104" y="30" width="72" height="80" rx="4"/>
-              </svg>
-              <p class="legend"><span class="k line"></span>RSSI <span class="k zone"></span>Someone walks past</p>
-            </div>
-          </div>
-        </details>
-
-        <details class="row" data-cat="ai">
-          <summary>
-            <span class="n">11</span>
-            <span class="name">Egg tracking</span>
-            <span class="kind">Segmenting and following eggs on video</span>
-            <span class="stack">Python / SAM / PyTorch</span>
-            <span class="year">2026</span>
-            <i class="plus" aria-hidden="true"></i>
-          </summary>
-          <div class="detail">
-            <div class="copy">
-              <p>A computer vision assignment: reference masks from Segment Anything, a hand-written classical segmenter scored against them, and per-egg tracking through a video.</p>
-              <ul>
-                <li>Mean IoU on held-out photos went from 0.188 to 0.472 over eight logged versions.</li>
-                <li>Two eggs kept two stable IDs across the whole clip.</li>
-              </ul>
-              <p class="links"><a href="https://github.com/tanmayhutt/egg-segmentation-tracking" target="_blank" rel="noopener">Source</a></p>
-            </div>
-            <div class="media spec">
-              <table class="mini">
-                <caption>Classical segmenter, mean IoU</caption>
-                <tr><th scope="row">v1 baseline</th><td>0.371 dev</td><td>0.188 eval</td></tr>
-                <tr><th scope="row">v8 final</th><td>0.524 dev</td><td>0.472 eval</td></tr>
-              </table>
-            </div>
-          </div>
-        </details>
-
-        <details class="row" data-cat="systems">
-          <summary>
-            <span class="n">12</span>
-            <span class="name">Hyprland dotfiles</span>
-            <span class="kind">My keyboard-driven Arch desktop</span>
-            <span class="stack">Hyprland / Zsh / GLSL</span>
-            <span class="year">2025</span>
-            <i class="plus" aria-hidden="true"></i>
-          </summary>
-          <div class="detail">
-            <div class="copy">
-              <p>The Hyprland and Zsh configuration I use every day, with colours generated from the wallpaper. My most starred repository.</p>
-              <p class="links"><a href="https://github.com/tanmayhutt/hyprland-dotfiles" target="_blank" rel="noopener">Source</a></p>
-            </div>
-            <div class="media spec"><p class="big-num">14<small>stars on GitHub</small></p></div>
-          </div>
-        </details>
-
-        <p class="empty" data-empty hidden>Nothing matches that. <button type="button" data-reset>Clear the search</button></p>
-      </div>
-
-      <div class="side">
-        <section aria-labelledby="oss-title">
-          <h3 id="oss-title" class="label">Open source and team work</h3>
-          <ul class="plain">
-            <li><a href="https://github.com/toyota-connected/ivi-homescreen-plugins/pull/206" target="_blank" rel="noopener"><b>Toyota Connected / ivi-homescreen-plugins</b><span>Two merged pull requests: a C++ storage check with cleanup on failed installs, and a CI test fix. <em>PR 206, PR 210</em></span></a></li>
-            <li><a href="https://github.com/Sumed-Sreedhar/Road_Surface_Monitoring_Device/tree/feature/add-web-dashboard" target="_blank" rel="noopener"><b>Road Condition Monitoring</b><span>Vehicle-mounted STM32 and ESP32 sensing that geo-tags potholes and streams them to a live dashboard.</span></a></li>
-          </ul>
-        </section>
-        <section aria-labelledby="small-title">
-          <h3 id="small-title" class="label">Smaller things</h3>
-          <ul class="plain">
-            <li><a href="https://github.com/tanmayhutt/typetrace-app" target="_blank" rel="noopener"><b>TypeTrace</b><span>Electron app that tracks typing speed live.</span></a></li>
-            <li><a href="https://github.com/tanmayhutt/extract-what" target="_blank" rel="noopener"><b>Extract What</b><span>WhatsApp chat statistics, computed in the browser.</span></a></li>
-            <li><a href="https://tanmayhutt.github.io/gun/" target="_blank" rel="noopener"><b>GUN</b><span>Rulebook for a six-player card game with a blind trump.</span></a></li>
-          </ul>
-          <a class="more" href="https://github.com/tanmayhutt?tab=repositories" target="_blank" rel="noopener">Every repository on GitHub <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
-        </section>
-      </div>
+    <!-- Writing: the list between the markers is written by build.py -->
+    <section class="block" id="writing" aria-labelledby="writing-title">
+      <header class="block-head">
+        <h2 id="writing-title">Writing</h2>
+        <a href="/writing/">All posts</a>
+      </header>
+      <!-- posts:start -->
+      <ul class="post-grid"><li><a class="post-card" href="/writing/2026-12-16-laptop-with-a-dying-screen/"><span class="post-icon"><img src="/assets/px/server.svg" alt="" width="48" height="48"></span><h3>My laptop&#x27;s screen was dying, so I made it a server</h3><span class="meta"><time datetime="2026-12-16">16 Dec 2026</time>, 4 min read</span><span class="post-desc">How an old IdeaPad became a headless Arch Linux node that serves a website, stores files, and never opens a port on my router.</span></a></li></ul>
+      <!-- posts:end -->
     </section>
 
     <!-- About -->
-    <section class="about" id="about" aria-labelledby="about-title">
-      <p class="label">02 / About</p>
-      <div class="about-grid">
-        <h2 id="about-title">I learn by shipping something real, watching where it breaks, and fixing it.</h2>
-        <div class="about-copy">
-          <p>Most of what I make starts as a problem I have myself: switching coding agents without losing context, an old laptop that deserved a second life, invoices I did not want to upload anywhere. I like the parts of software close to the machine, and I care about privacy by default.</p>
-          <p>Outside code I cut cinematic video edits as <a href="https://www.youtube.com/@saul.3gp" target="_blank" rel="noopener">@saul.3gp</a>, and collect visual references that end up shaping the interfaces I build.</p>
-        </div>
-        <dl class="spec-list">
-          <div><dt>Study</dt><dd>B.E., Dayananda Sagar College of Engineering, 2024 to 2028</dd></div>
-          <div><dt>Languages</dt><dd>Python, TypeScript, JavaScript, C, C++, SQL</dd></div>
-          <div><dt>Most used</dt><dd>FastAPI, React, Node.js, MongoDB, Docker, scikit-learn</dd></div>
-          <div><dt>Daily setup</dt><dd>Arch Linux, Hyprland, Zsh, kitty</dd></div>
-        </dl>
-      </div>
-
-      <div class="activity">
-        <h3 class="label">Recently pushed <span data-activity-source>as of December 2026</span></h3>
-        <ol data-activity>
-          <li><a href="https://github.com/tanmayhutt/max-payne-2-web" target="_blank" rel="noopener"><b>max-payne-2-web</b><time datetime="2026-12-06">6 Dec</time></a></li>
-          <li><a href="https://github.com/tanmayhutt/blend" target="_blank" rel="noopener"><b>blend</b><time datetime="2026-12-02">2 Dec</time></a></li>
-          <li><a href="https://github.com/tanmayhutt/ml-help" target="_blank" rel="noopener"><b>ml-help</b><time datetime="2026-11-07">7 Nov</time></a></li>
-          <li><a href="https://github.com/tanmayhutt/arch-server" target="_blank" rel="noopener"><b>arch-server</b><time datetime="2026-11-03">3 Nov</time></a></li>
-          <li><a href="https://github.com/tanmayhutt/egg-segmentation-tracking" target="_blank" rel="noopener"><b>egg-segmentation-tracking</b><time datetime="2026-10-29">29 Oct</time></a></li>
-        </ol>
+    <section class="block about" id="about" aria-labelledby="about-title">
+      <img class="me" src="/assets/tanmay.jpg" alt="Tanmay Tiwari" width="800" height="1000" loading="lazy">
+      <div>
+        <h2 id="about-title">About</h2>
+        <p>I learn by shipping something real, watching where it breaks, and fixing it. Most projects start as a problem I have myself: switching coding agents without losing context, an old laptop that deserved a second life, invoices I did not want to upload anywhere.</p>
+        <p>I like the parts of software close to the machine, and I care about privacy by default. Outside code I cut video edits as <a href="https://www.youtube.com/@saul.3gp" target="_blank" rel="noopener">@saul.3gp</a>.</p>
+        <p class="stack-line">Python, TypeScript, C, C++ / FastAPI, React, Node.js / Docker, Linux, GitHub Actions / scikit-learn</p>
       </div>
     </section>
 
     <!-- Desk experiments -->
-    <section class="labs" id="desks" aria-labelledby="desks-title">
+    <section class="block labs" aria-labelledby="desks-title">
       <details>
-        <summary>
-          <span class="label">03 / Side quest</span>
-          <b id="desks-title">This portfolio, rebuilt as three playful interfaces</b>
-          <i class="plus" aria-hidden="true"></i>
-        </summary>
+        <summary><span id="desks-title">This portfolio as three playful interfaces</span><i aria-hidden="true"></i></summary>
         <ul>
-          <li><a href="/linux-desk/" target="_blank" rel="noopener"><b>Linux desk</b><span>A tiling desktop with windows, a launcher and a terminal.</span></a></li>
-          <li><a href="/spotify-desk/" target="_blank" rel="noopener"><b>Spotify desk</b><span>Projects as a playlist, with a working player.</span></a></li>
-          <li><a href="/nokia-desk/" target="_blank" rel="noopener"><b>Nokia desk</b><span>A 3310 in the browser, with menus and playable Snake.</span></a></li>
+          <li><a href="/linux-desk/" target="_blank" rel="noopener">Linux desk</a><span>A tiling desktop with a terminal</span></li>
+          <li><a href="/spotify-desk/" target="_blank" rel="noopener">Spotify desk</a><span>Projects as a playlist</span></li>
+          <li><a href="/nokia-desk/" target="_blank" rel="noopener">Nokia desk</a><span>A 3310 with playable Snake</span></li>
         </ul>
       </details>
     </section>
   </main>
 
-  <footer class="foot" id="contact">
-    <p class="label">04 / Contact</p>
-    <a class="mail" href="mailto:tiwaritanmay1021@gmail.com">tiwaritanmay1021<wbr>@gmail.com</a>
-    <ul class="elsewhere" aria-label="Elsewhere">
-      <li><a href="https://github.com/tanmayhutt" target="_blank" rel="noopener me">GitHub</a></li>
-      <li><a href="https://www.linkedin.com/in/tanmay-tiwari-72719526a/" target="_blank" rel="noopener me">LinkedIn</a></li>
-      <li><a href="https://x.com/tanmayhutt" target="_blank" rel="noopener me">X</a></li>
-      <li><a href="https://www.youtube.com/@saul.3gp" target="_blank" rel="noopener me">YouTube</a></li>
-      <li><a href="https://www.instagram.com/tanmayhutt/" target="_blank" rel="noopener me">Instagram</a></li>
-      <li><a href="https://in.pinterest.com/tanmayhutt/" target="_blank" rel="noopener me">Pinterest</a></li>
-      <li><a href="/resume/" target="_blank" rel="noopener">Résumé</a></li>
-    </ul>
-    <p class="colophon"><span>© <span data-year>2026</span> Tanmay Tiwari</span><span>Plain HTML, CSS and JavaScript. No frameworks.</span><a href="#top">Back to top</a></p>
+  <footer class="foot">
+    <a href="mailto:tiwaritanmay1021@gmail.com">tiwaritanmay1021@gmail.com</a>
+    <nav aria-label="Elsewhere">
+      <a href="https://github.com/tanmayhutt" target="_blank" rel="noopener me">GitHub</a>
+      <a href="https://www.linkedin.com/in/tanmay-tiwari-72719526a/" target="_blank" rel="noopener me">LinkedIn</a>
+      <a href="https://x.com/tanmayhutt" target="_blank" rel="noopener me">X</a>
+      <a href="https://www.instagram.com/tanmayhutt/" target="_blank" rel="noopener me">Instagram</a>
+      <a href="/feed.xml">RSS</a>
+    </nav>
   </footer>
-
-  <figure class="peek" data-peek aria-hidden="true"><img alt="" data-peek-img></figure>
 
   <script src="/script.js" defer></script>
 </body>
