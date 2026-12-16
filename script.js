@@ -50,14 +50,16 @@
     const words = heading.textContent.trim().toUpperCase().split(/\s+/);
     const wide = canvas.parentElement.clientWidth > 640;
     const lines = wide ? [words.join(' ')] : words;
-    const lineWidth = s => [...s].reduce((w, ch) => w + (FONT[ch] || FONT[' '])[0].length + 1, 0) - 1;
+    // Bold each glyph by smearing it one cell to the right, so stems are two pixels wide.
+    const glyph = ch => (FONT[ch] || FONT[' ']).map(r => [...r + '0'].map((b, i) => (b === '1' || r[i - 1] === '1') ? '1' : '0').join(''));
+    const lineWidth = s => [...s].reduce((w, ch) => w + glyph(ch)[0].length + 1, 0) - 1;
     cols = Math.max(...lines.map(lineWidth)) + 2;
     rows = lines.length * 8 + 1;
     const lit = new Set();
     lines.forEach((line, li) => {
       let x = 1;
       [...line].forEach(ch => {
-        const g = FONT[ch] || FONT[' '];
+        const g = glyph(ch);
         g.forEach((r, y) => [...r].forEach((bit, dx) => { if (bit === '1') lit.add(`${x + dx},${1 + li * 8 + y}`); }));
         x += g[0].length + 1;
       });
@@ -79,36 +81,33 @@
     draw(performance.now());
   };
 
+  // Square pixels that nearly touch, so the name reads as a solid pixel typeface.
   const draw = now => {
     raf = 0;
     if (!start) start = now;
     const t = (now - start) / 1000;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, canvas.width, canvas.height);
-    const r = cell * 0.36;
-    const reach = cell * 6;
+    const gap = Math.max(1, cell * 0.12);
+    const s = cell - gap;
+    const reach = cell * 5;
     let busy = false;
     for (const c of cells) {
-      const cx = (c.x + 0.5) * cell, cy = (c.y + 0.5) * cell;
+      const x0 = c.x * cell + gap / 2, y0 = c.y * cell + gap / 2;
+      const cx = x0 + s / 2, cy = y0 + s / 2;
       // Power-on sweep from left to right on first paint.
-      const reveal = reduceMotion ? 1 : Math.min(1, Math.max(0, t * 1.6 - c.x / cols));
+      const reveal = reduceMotion ? 1 : Math.min(1, Math.max(0, t * 1.8 - c.x / cols));
       if (reveal < 1) busy = true;
       const d = Math.hypot(cx - mx, cy - my);
       const near = d < reach ? 1 - d / reach : 0;
       if (c.on) {
-        ctx.fillStyle = near > 0.05 ? COLORS[(c.x + c.y) % COLORS.length] : '#ecebe6';
-        ctx.globalAlpha = (0.88 + 0.12 * Math.sin(t * 2 + c.wave) * (reduceMotion ? 0 : 1)) * reveal;
-        if (near > 0.05) { ctx.shadowColor = ctx.fillStyle; ctx.shadowBlur = cell * near; }
-        ctx.beginPath();
-        ctx.arc(cx, cy, r * (1 + near * 0.25), 0, 6.283);
-        ctx.fill();
-        ctx.shadowBlur = 0;
+        ctx.globalAlpha = reveal;
+        ctx.fillStyle = near > 0.15 ? COLORS[(c.x + c.y) % COLORS.length] : '#f1ede4';
+        ctx.fillRect(x0, y0, s, s);
       } else {
-        ctx.fillStyle = near > 0 ? '#ff5a2a' : '#ecebe6';
-        ctx.globalAlpha = 0.07 + near * 0.28;
-        ctx.beginPath();
-        ctx.arc(cx, cy, r * 0.62, 0, 6.283);
-        ctx.fill();
+        ctx.globalAlpha = 0.045 + near * 0.22;
+        ctx.fillStyle = near > 0 ? '#ff5a2a' : '#f1ede4';
+        ctx.fillRect(x0, y0, s, s);
       }
     }
     ctx.globalAlpha = 1;
@@ -128,14 +127,5 @@
       schedule();
     });
     canvas.addEventListener('pointerleave', () => { mx = my = -1e4; schedule(); });
-  }
-  // A slow shimmer while the board is on screen, skipped for reduced motion.
-  if (!reduceMotion && 'IntersectionObserver' in window) {
-    let visible = false, timer = 0;
-    new IntersectionObserver(([e]) => {
-      visible = e.isIntersecting;
-      clearInterval(timer);
-      if (visible) timer = setInterval(schedule, 120);
-    }).observe(canvas);
   }
 })();

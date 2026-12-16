@@ -367,7 +367,7 @@ HEAD = """<!doctype html>
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>{title}</title>
   <meta name="description" content="{desc}">
-  <meta name="theme-color" content="#0c0c0b">
+  <meta name="theme-color" content="#151412">
   <meta name="color-scheme" content="dark">
   <link rel="canonical" href="{url}">
   <meta property="og:type" content="{ogtype}">
