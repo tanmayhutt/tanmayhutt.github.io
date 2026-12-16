@@ -1,12 +1,13 @@
-# Tanmay Tiwari — Portfolio
+# Tanmay Tiwari, portfolio
 
-Source for [tanmaytiwari.me](https://tanmaytiwari.me), a focused personal portfolio for selected software, systems, creative work, and three alternate desk experiences.
+Source for [tanmaytiwari.me](https://tanmaytiwari.me): an index of projects, with a short about section and contact links.
 
 ## Structure
 
-- `index.html` contains the page content and semantic structure.
-- `style.css` contains the responsive visual system.
-- `script.js` enhances the page with project tabs, the hero particle field, section-aware navigation, reveal motion, and quick navigation. All content stays readable without it.
-- `404.html`, `robots.txt`, and `sitemap.xml` cover basic public-site routing and discovery.
+- `index.html` holds all content. Every project is a native `details` row, so the page reads fully without JavaScript.
+- `style.css` holds the paper and ink visual system, with a dark theme that follows the system setting or the toggle.
+- `script.js` adds the clock, theme toggle, project filters and search (press `/`), hover screenshots, and a live "recently pushed" list from the GitHub API with a static fallback.
+- `assets/` holds the portrait and project screenshots taken from each project's own repository.
+- `404.html`, `robots.txt`, and `sitemap.xml` cover routing and discovery.
 
-The site uses plain HTML, CSS, and JavaScript with no build step or third-party UI dependencies. GitHub Pages publishes the `main` branch through the custom domain in `CNAME`.
+Plain HTML, CSS, and JavaScript with no build step or dependencies. GitHub Pages publishes `main` through the custom domain in `CNAME`.
